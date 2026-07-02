@@ -114,7 +114,7 @@ npx expo install expo-speech
 
 ```typescript
 import * as Speech from 'expo-speech';
-Speech.speak(`${letter}. ${word}.`, { language: 'en-US', rate: 0.7, pitch: 1.2 });
+Speech.speak(`${letter}. ${word}.`, { language: 'en-US', rate: 0.9, pitch: 0.9 });
 ```
 
 ---

@@ -82,8 +82,8 @@ export default function StoriesScreen() {
     setIsPlaying(true);
     Speech.speak(story.content, {
       language: 'en-US',
-      pitch: 1.0,       // Natural pitch - human voice
-      rate: 0.85,       // Clear, natural reading speed
+      pitch: 0.9,       // Soft, human voice - not animal-like
+      rate: 0.9,        // Natural reading speed - clear and engaging
       volume: 1.0,
       onDone: () => setIsPlaying(false),
       onStopped: () => setIsPlaying(false),
