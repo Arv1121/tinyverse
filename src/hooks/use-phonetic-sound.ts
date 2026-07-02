@@ -21,8 +21,8 @@ export function usePhoneticSound() {
       
       Speech.speak(phrase, {
         language: 'en-US',
-        pitch: 0.9,      // Soft, lower pitch for human voice (not animal-like)
-        rate: 0.9,       // Natural speech rate - clear but not robotic
+        pitch: 1.0,      // Standard human pitch for clarity
+        rate: 0.65,      // Slow and clear pronunciation (very articulate)
         volume: 1.0,     // Maximum volume
         onStart: callbacks?.onStart,
         onDone: callbacks?.onDone,
@@ -47,8 +47,8 @@ export function usePhoneticSound() {
     try {
       Speech.speak(word, {
         language: 'en-US',
-        pitch: 0.9,      // Soft, human pitch
-        rate: 0.9,       // Natural speech rate
+        pitch: 1.0,      // Standard human pitch
+        rate: 0.7,       // Clear and articulate
         volume: 1.0,
         onStart: callbacks?.onStart,
         onDone: callbacks?.onDone,
@@ -87,8 +87,8 @@ export function usePhoneticSound() {
 
         Speech.speak(letter, {
           language: 'en-US',
-          pitch: 0.9,      // Soft, human pitch
-          rate: 1.0,       // Natural pace for single letters
+          pitch: 1.0,      // Standard human pitch
+          rate: 0.75,      // Clear pronunciation
           volume: 1.0,
           onDone: () => {
             setTimeout(playNextLetter, delay);
