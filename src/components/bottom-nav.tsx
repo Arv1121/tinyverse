@@ -34,6 +34,11 @@ function NavItem({ tab, isActive, onPress }: { tab: typeof TABS[0]; isActive: bo
       }}
       activeOpacity={0.8}
       style={styles.navItemWrapper}
+      accessible={true}
+      accessibilityLabel={tab.label}
+      accessibilityRole="tab"
+      accessibilityState={{ selected: isActive }}
+      accessibilityHint={`Navigate to ${tab.label}`}
     >
       <Animated.View style={[styles.navItem, { transform: [{ scale }] }, isActive && styles.navItemActive]}>
         <View style={[styles.iconBubble, isActive && { backgroundColor: tab.color, shadowColor: tab.color }]} />

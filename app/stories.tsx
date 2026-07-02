@@ -33,16 +33,33 @@ function StoryCard({ story, onOpen, onPlay }: { story: StoryItem; onOpen: (story
       style={styles.storyCard}
       activeOpacity={0.9}
       onPress={() => onOpen(story)}
+      accessible={true}
+      accessibilityLabel={`Story: ${story.title}`}
+      accessibilityRole="button"
+      accessibilityHint="Double tap to open story details"
     >
       <View style={[styles.storyThumb, { backgroundColor: THEME_BG[story.theme] || '#f1f5f9' }]}> 
         <Text style={{ fontSize: 28 }}>{story.emoji}</Text>
       </View>
       <View style={styles.storyInfo}>
         <Text style={styles.storyTitle}>{story.title}</Text>
-        <Text style={styles.storyMeta}>🕐 {story.duration} · {story.date}</Text>
+        <Text
+          style={styles.storyMeta}
+          accessible={true}
+          accessibilityLabel={`${story.duration} minutes, ${story.date}`}
+        >
+          🕐 {story.duration} · {story.date}
+        </Text>
         <Text style={styles.storyPreview} numberOfLines={1}>{story.preview}</Text>
       </View>
-      <TouchableOpacity style={styles.storyPlayBtn} activeOpacity={0.8} onPress={() => onPlay(story)}>
+      <TouchableOpacity
+        style={styles.storyPlayBtn}
+        activeOpacity={0.8}
+        onPress={() => onPlay(story)}
+        accessible={true}
+        accessibilityLabel={`Play story: ${story.title}`}
+        accessibilityRole="button"
+      >
         <Text style={styles.storyPlayBtnText}>▶ Listen</Text>
       </TouchableOpacity>
     </TouchableOpacity>
@@ -65,11 +82,19 @@ export default function StoriesScreen() {
     setIsPlaying(true);
     Speech.speak(story.content, {
       language: 'en-US',
-      pitch: 1.05,
-      rate: 0.9,
+      pitch: 1.0,       // Natural pitch - human voice
+      rate: 0.85,       // Clear, natural reading speed
+      volume: 1.0,
       onDone: () => setIsPlaying(false),
       onStopped: () => setIsPlaying(false),
-      onError: () => setIsPlaying(false),
+      onError: (error) => {
+        setIsPlaying(false);
+        Alert.alert(
+          'Playback Error',
+          'Could not play the story. Please try again or check your device volume.',
+          [{ text: 'OK' }]
+        );
+      },
     });
   };
 
