@@ -1,12 +1,49 @@
 {
   "expo": {
+    "name": "TinyVerse AI",
+    "slug": "tinyverse-ai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#6d28d9"
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 0
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTabletMode": true,
+      "bundleIdentifier": "com.arv1121.tinyverse-ai",
+      "buildNumber": "1"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#6d28d9"
+      },
+      "package": "com.arv1121.tinyverse",
+      "versionCode": 1
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
     "extra": {
       "eas": {
         "projectId": "87cf9462-93b7-49f3-b8f7-9a3219c57494"
       }
     },
-    "ios": {
-      "bundleIdentifier": "com.arv1121.tinyverse-ai"
-    }
+    "plugins": [
+      [
+        "expo-speech",
+        {}
+      ]
+    ],
+    "description": "A safe, magical AI-powered learning app for kids aged 3–9. Features alphabet learning, phonics, interactive stories, typing games, and progress tracking.",
+    "primaryColor": "#6d28d9"
   }
 }

@@ -40,7 +40,8 @@ function Star({ x, y, size, delay }: { x: number; y: number; size: number; delay
 }
 
 // ─── Stars background ──────────────────────────────────────────
-const STARS = Array.from({ length: 40 }, (_, i) => ({
+// Reduced from 40 to 20 for better performance on mobile devices
+const STARS = Array.from({ length: 20 }, (_, i) => ({
   id: i,
   x: Math.random() * SCREEN_WIDTH,
   y: Math.random() * 320,
