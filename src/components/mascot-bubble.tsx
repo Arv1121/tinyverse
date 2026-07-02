@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, Animated } from 'react-native';
-import { Mascots } from '../constants/theme';
+import { Mascots } from '@/constants/theme';
 
 type MascotId = typeof Mascots[number]['id'];
 

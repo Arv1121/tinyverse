@@ -5,7 +5,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
-import { AlphabetData, Colors, Spacing, Radius, FontSize, BottomNavHeight } from '../constants/theme';
+import { AlphabetData, Colors, Spacing, Radius, FontSize, BottomNavHeight } from '@/constants/theme';
 import { useChildProgress } from '@/hooks/use-child-progress';
 import { BottomNav } from '@/components/bottom-nav';
 import { usePhoneticSound } from '@/hooks/use-phonetic-sound';

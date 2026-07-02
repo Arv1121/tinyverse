@@ -4,7 +4,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
-import { Colors, Spacing, Radius, FontSize, BottomNavHeight } from '../constants/theme';
+import { Colors, Spacing, Radius, FontSize, BottomNavHeight } from '@/constants/theme';
 import { useChildProgress } from '@/hooks/use-child-progress';
 import { BottomNav } from '@/components/bottom-nav';
 

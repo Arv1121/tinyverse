@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
-import { Colors, Spacing, Radius, FontSize, BottomNavHeight, StoryThemes } from '../constants/theme';
+import { Colors, Spacing, Radius, FontSize, BottomNavHeight, StoryThemes } from '@/constants/theme';
 import { useChildProgress, StoryItem } from '@/hooks/use-child-progress';
 import { createFallbackStory, generateStoryFromOpenAI } from '@/utils/openai';
 import * as Speech from 'expo-speech';

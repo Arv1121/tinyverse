@@ -4,7 +4,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
-import { Colors, Spacing, Radius, FontSize } from '../constants/theme';
+import { Colors, Spacing, Radius, FontSize } from '@/constants/theme';
 import { useChildProgress, AgeGroup } from '@/hooks/use-child-progress';
 
 const AGE_GROUPS: AgeGroup[] = ['3-4', '5-6', '7-8'];

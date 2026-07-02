@@ -20,6 +20,7 @@ export const Colors = {
   amber900:  '#78350f',
 
   // Teal (phonics)
+  teal100:   '#ccfbf1',
   teal400:   '#22d3ee',
   teal500:   '#06b6d4',
   teal600:   '#0891b2',
@@ -46,6 +47,14 @@ export const Colors = {
   sky1:      '#1a0533',
   sky2:      '#2d1b69',
   sky3:      '#0f3460',
+  
+  // Vibrant kid-friendly colors
+  coral:     '#ff6b6b',
+  pink:      '#ff69b4',
+  orange:    '#ffa500',
+  yellow:    '#ffd700',
+  lightBlue: '#87ceeb',
+  mint:      '#5eead4',
 };
 
 // ─── Spacing ───────────────────────────────────────────────────
