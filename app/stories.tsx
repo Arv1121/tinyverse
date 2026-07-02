@@ -15,7 +15,7 @@ import { router } from 'expo-router';
 import { Colors, Spacing, Radius, FontSize, BottomNavHeight, StoryThemes } from '@/constants/theme';
 import { useChildProgress, StoryItem } from '@/hooks/use-child-progress';
 import { createFallbackStory, generateStoryFromOpenAI } from '@/utils/openai';
-import * as Speech from 'expo-speech';
+import { useHumanSpeech } from '@/hooks/use-human-speech';
 import { BottomNav } from '@/components/bottom-nav';
 
 const THEME_BG: Record<string, string> = {
@@ -69,6 +69,7 @@ function StoryCard({ story, onOpen, onPlay }: { story: StoryItem; onOpen: (story
 export default function StoriesScreen() {
   const insets = useSafeAreaInsets();
   const { state, saveStory } = useChildProgress();
+  const { playWord, stopSound } = useHumanSpeech();
   const [selectedTheme, setSelectedTheme] = useState('jungle');
   const [isGenerating, setIsGenerating] = useState(false);
   const genBtnScale = useRef(new Animated.Value(1)).current;
@@ -77,29 +78,35 @@ export default function StoriesScreen() {
   const [selectedStory, setSelectedStory] = useState<StoryItem | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
-  const playStory = (story: StoryItem) => {
+  const playStory = async (story: StoryItem) => {
     if (!story.content) return;
     setIsPlaying(true);
-    Speech.speak(story.content, {
-      language: 'en-US',
-      pitch: 1.0,       // Standard human pitch for clarity
-      rate: 0.75,       // Clear and engaging - slow enough for kids
-      volume: 1.0,
-      onDone: () => setIsPlaying(false),
-      onStopped: () => setIsPlaying(false),
-      onError: (error) => {
-        setIsPlaying(false);
-        Alert.alert(
-          'Playback Error',
-          'Could not play the story. Please try again or check your device volume.',
-          [{ text: 'OK' }]
-        );
-      },
-    });
+    
+    try {
+      await playWord(story.content, {
+        onStart: () => setIsPlaying(true),
+        onDone: () => setIsPlaying(false),
+        onError: (error) => {
+          setIsPlaying(false);
+          Alert.alert(
+            'Playback Error',
+            'Could not play the story. Please try again or check your device volume.',
+            [{ text: 'OK' }]
+          );
+        },
+      });
+    } catch (error) {
+      setIsPlaying(false);
+      Alert.alert(
+        'Playback Error',
+        'Could not play the story. Please try again or check your device volume.',
+        [{ text: 'OK' }]
+      );
+    }
   };
 
-  const stopStory = () => {
-    Speech.stop();
+  const stopStory = async () => {
+    await stopSound();
     setIsPlaying(false);
   };
 

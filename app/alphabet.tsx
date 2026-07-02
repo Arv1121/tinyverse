@@ -8,7 +8,7 @@ import { router } from 'expo-router';
 import { AlphabetData, Colors, Spacing, Radius, FontSize, BottomNavHeight } from '@/constants/theme';
 import { useChildProgress } from '@/hooks/use-child-progress';
 import { BottomNav } from '@/components/bottom-nav';
-import { usePhoneticSound } from '@/hooks/use-phonetic-sound';
+import { useHumanSpeech } from '@/hooks/use-human-speech';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const COLS = 5;
@@ -22,7 +22,7 @@ export default function AlphabetScreen() {
   const [soundError, setSoundError] = useState<string | null>(null);
   const selected = AlphabetData[selectedIndex];
   const playScale = useRef(new Animated.Value(1)).current;
-  const { playPhonetic, stopSound } = usePhoneticSound();
+  const { playPhonetic, stopSound } = useHumanSpeech();
 
   React.useEffect(() => {
     setSelectedIndex(Math.min(state.progress.alphabetDone, AlphabetData.length - 1));
