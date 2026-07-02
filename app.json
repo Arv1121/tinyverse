@@ -37,12 +37,6 @@
         "projectId": "87cf9462-93b7-49f3-b8f7-9a3219c57494"
       }
     },
-    "plugins": [
-      [
-        "expo-speech",
-        {}
-      ]
-    ],
     "description": "A safe, magical AI-powered learning app for kids aged 3–9. Features alphabet learning, phonics, interactive stories, typing games, and progress tracking.",
     "primaryColor": "#6d28d9"
   }
